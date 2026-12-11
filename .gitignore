@@ -1,0 +1,25 @@
+# compiled output
+build/
+target/
+*.class
+
+# local question bank and generated papers
+questionbank.dat
+paper*.txt
+
+# exam PDFs are not committed (copyright / client material),
+# except the original sample used for testing
+*.pdf
+!sample_paper.pdf
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.tar
+
+# local test data and build output
+test_bank.dat
+test_paper.pdf
+dist/
