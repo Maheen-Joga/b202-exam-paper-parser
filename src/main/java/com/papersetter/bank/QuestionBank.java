@@ -358,9 +358,20 @@ public class QuestionBank {
                 .replace(FIELD_SEP, "| | |").replace(OPTION_SEP, "~ ~ ~");
     }
 
+    // One left-to-right pass, so a stored "\\nabla" reads back as \nabla, not a line break
     private String unescape(String s) {
         if (s == null || s.isEmpty()) return s;
-        return s.replace("\\n", "\n").replace("\\\\", "\\");
+        StringBuilder out = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\\' && i + 1 < s.length()) {
+                char next = s.charAt(i + 1);
+                if (next == 'n') { out.append('\n'); i++; continue; }
+                if (next == '\\') { out.append('\\'); i++; continue; }
+            }
+            out.append(c);
+        }
+        return out.toString();
     }
 
     private String safe(String s) { return s == null ? "" : escape(s); }
